@@ -16,6 +16,12 @@ updates:
       # Next.js がネイティブ版に対応するまでメジャー更新を保留する。
       - dependency-name: "typescript"
         update-types: ["version-update:semver-major"]
+      # Prisma 8 の CLI は prisma generate を廃止し、@prisma/client の 8 系は存在しない。
+      # CLI だけが 8 に上がると postinstall で npm ci が落ちるため、ORM を移行するまで保留する。
+      - dependency-name: "prisma"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@prisma/*"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: devcontainers
     directory: /
